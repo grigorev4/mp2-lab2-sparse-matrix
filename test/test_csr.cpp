@@ -29,16 +29,16 @@ TEST(TestMatrix, zapolnit_iz_vektorov)
 // 4. Транспонирование матрицы
 TEST(TestMatrix, transponirovat_matricu)
 {
-    vector<size_t> rows = { 0 };
-    vector<size_t> cols = { 1 };
-    vector<double> vals = { 5.0 };
+    vector<size_t> rows = { 0,1,1,2 };
+    vector<size_t> cols = { 0,1,2,4 };
+    vector<double> vals = { 5.0,3.0, 4.7, 3.5 };
 
-    auto mat = CSR_matrix<double>::from_coo(2, 3, rows, cols, vals);
+    auto mat = CSR_matrix<double>::from_coo(4, 4, rows, cols, vals);
     auto mat_t = mat.transpose();
 
-    EXPECT_EQ(mat_t.n_rows, 3);
-    EXPECT_EQ(mat_t.n_cols, 2);
-    EXPECT_EQ(mat_t.nz, 1);
+	auto mat_true_t = CSR_matrix<double>::from_coo(4, 4, cols, rows, vals);
+
+    EXPECT_EQ(mat_true_t, mat_t);
 }
 
 // 5. Сложение
